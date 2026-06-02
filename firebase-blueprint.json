@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "Upload": {
+      "title": "Upload",
+      "description": "A resume upload record and its complete audit results.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "candidateName": { "type": "string" },
+        "fileName": { "type": "string" },
+        "overallScore": { "type": "integer" },
+        "aiHeavinessScore": { "type": "integer" },
+        "signalToNoiseRatio": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "candidateName", "fileName", "overallScore", "aiHeavinessScore", "signalToNoiseRatio"]
+    }
+  },
+  "firestore": {
+    "uploads/{uploadId}": {
+      "schema": "Upload",
+      "description": "Collection of uploaded resumes and audit logs."
+    }
+  }
+}

@@ -1,0 +1,433 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom print styles for the resume audit PDF export */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-page-break {
+    page-break-before: always;
+  }
+}
+
+@media screen {
+  /* ==================== DARK THEME RULES (DEFAULT) ==================== */
+  html:not(.light-theme), html:not(.light-theme) body, html:not(.light-theme) #root {
+    background-color: #060608 !important;
+    color: #e4e4e7 !important;
+    font-family: "Outfit", sans-serif;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(20, 184, 166, 0.04) 0%, transparent 40%) !important;
+    background-attachment: fixed;
+  }
+  
+  /* Perfect high contrast for browser text selection */
+  html:not(.light-theme) ::selection {
+    background-color: #10b981 !important;
+    color: #040405 !important;
+    text-shadow: none !important;
+  }
+
+  /* Custom Glow/Gradients for modern SaaS aesthetic */
+  .gradient-text {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .premium-glow-card {
+    background: linear-gradient(135deg, rgba(20, 20, 25, 0.7) 0%, rgba(10, 10, 13, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .premium-glow-card:hover {
+    border-color: rgba(16, 185, 129, 0.25);
+    box-shadow: 0 10px 40px rgba(16, 185, 129, 0.05), inset 0 1px 1px rgba(16, 185, 129, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Background transitions for extreme premium minimalism */
+  .bg-\[\#F9F9FA\], .min-h-screen {
+    background-color: transparent !important;
+  }
+  
+  /* Slabs and cards */
+  html:not(.light-theme) .bg-white {
+    background-color: #0e0e12 !important;
+  }
+  
+  /* Neutral highlights */
+  html:not(.light-theme) .bg-neutral-50, 
+  html:not(.light-theme) .bg-\[\#F9F9FA\]\/50, 
+  html:not(.light-theme) .bg-\[\#F9F9FA\]\/80, 
+  html:not(.light-theme) .bg-neutral-50\/50, 
+  html:not(.light-theme) .bg-neutral-50\/40 {
+    background-color: #121217 !important;
+  }
+  
+  html:not(.light-theme) .bg-neutral-100 {
+    background-color: #171720 !important;
+  }
+  
+  /* Borders */
+  html:not(.light-theme) .border,
+  html:not(.light-theme) .border-neutral-200, 
+  html:not(.light-theme) .border-neutral-200\/80, 
+  html:not(.light-theme) .border-neutral-200\/60, 
+  html:not(.light-theme) .border-neutral-200\/50, 
+  html:not(.light-theme) .border-neutral-100 {
+    border-color: #22222d !important;
+  }
+  
+  /* Typography scales with absolute safety fallback */
+  html:not(.light-theme) .text-neutral-900, 
+  html:not(.light-theme) .text-neutral-950, 
+  html:not(.light-theme) .text-\[\#111\], 
+  html:not(.light-theme) .text-\[\#0A0A0A\], 
+  html:not(.light-theme) .text-neutral-950 {
+    color: #f4f4f5 !important;
+  }
+  
+  html:not(.light-theme) .text-slate-900,
+  html:not(.light-theme) .text-slate-800 {
+    color: #e4e4e7 !important;
+  }
+
+  html:not(.light-theme) .text-neutral-800, 
+  html:not(.light-theme) .text-neutral-700 {
+    color: #e4e4e7 !important;
+  }
+  
+  html:not(.light-theme) .text-neutral-600 {
+    color: #a1a1aa !important;
+  }
+  
+  html:not(.light-theme) .text-neutral-500, 
+  html:not(.light-theme) .text-neutral-400 {
+    color: #71717a !important;
+  }
+  
+  /* Inputs & forms fields */
+  html:not(.light-theme) input, 
+  html:not(.light-theme) textarea, 
+  html:not(.light-theme) select {
+    background-color: #0e0e12 !important;
+    color: #ffffff !important;
+    border-color: #22222d !important;
+  }
+  
+  html:not(.light-theme) input:focus, 
+  html:not(.light-theme) textarea:focus {
+    border-color: #10b981 !important;
+    outline: none !important;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+  }
+
+  /* AUTOMATIC Contrast Repair System for White / Light / Emerald Surfaces */
+  html:not(.light-theme) .bg-emerald-500 .text-neutral-950,
+  html:not(.light-theme) .bg-emerald-500 .text-neutral-900,
+  html:not(.light-theme) .bg-emerald-500 .text-neutral-800,
+  html:not(.light-theme) .bg-emerald-500 span, 
+  html:not(.light-theme) .bg-emerald-500 svg,
+  html:not(.light-theme) .bg-emerald-400 .text-neutral-950,
+  html:not(.light-theme) .bg-emerald-400 .text-neutral-900,
+  html:not(.light-theme) .bg-emerald-400 span, 
+  html:not(.light-theme) .bg-emerald-400 svg,
+  html:not(.light-theme) .bg-emerald-50 .text-neutral-900,
+  html:not(.light-theme) .bg-emerald-50 .text-neutral-800,
+  html:not(.light-theme) .bg-emerald-50 span, 
+  html:not(.light-theme) .bg-\[\#FAF9F6\] .text-neutral-900,
+  html:not(.light-theme) .bg-\[\#FAF9F6\] .text-neutral-800, 
+  html:not(.light-theme) .bg-\[\#FAF9F6\] h1, 
+  html:not(.light-theme) .bg-\[\#FAF9F6\] h2, 
+  html:not(.light-theme) .bg-\[\#FAF9F6\] h3,
+  html:not(.light-theme) .bg-\[\#FAF9F6\] h4, 
+  html:not(.light-theme) .bg-\[\#FAF9F6\] h5, 
+  html:not(.light-theme) .bg-\[\#FAF9F6\] h6, 
+  html:not(.light-theme) .bg-\[\#FAF9F6\] p, 
+  html:not(.light-theme) .bg-\[\#FAF9F6\] span,
+  html:not(.light-theme) .bg-\[\#FAF9F6\] li {
+    color: #09090b !important;
+  }
+
+  /* Ensure text selections in input fields maintain premium readable colors */
+  html:not(.light-theme) input::selection, 
+  html:not(.light-theme) textarea::selection {
+    background-color: #10b981 !important;
+    color: #040405 !important;
+  }
+  
+  /* Sidebar active item transitions when selected and turns light */
+  html:not(.light-theme) .bg-neutral-900.text-white {
+    background-color: #10b981 !important;
+    color: #09090b !important;
+  }
+
+  html:not(.light-theme) .bg-neutral-900.text-white svg {
+    color: #09090b !important;
+  }
+
+  /* Hover transitions to prevent white/light text failures */
+  html:not(.light-theme) .hover\:bg-neutral-100:hover {
+    background-color: #161622 !important;
+  }
+  
+  html:not(.light-theme) .hover\:text-neutral-900:hover {
+    color: #ffffff !important;
+  }
+  
+  html:not(.light-theme) .hover\:border-black:hover {
+    border-color: #10b981 !important;
+  }
+  
+  /* Table, listing structures overrides */
+  html:not(.light-theme) .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+  }
+  
+  html:not(.light-theme) .border-emerald-200, 
+  html:not(.light-theme) .border-emerald-100 {
+    border-color: rgba(16, 185, 129, 0.25) !important;
+  }
+
+
+  /* ==================== LIGHT THEME RULES ==================== */
+  html.light-theme, html.light-theme body, html.light-theme #root {
+    background-color: #f8fafc !important; /* light slate background */
+    color: #0f172a !important; /* dark slate navy text */
+    font-family: "Outfit", sans-serif;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(20, 184, 166, 0.06) 0%, transparent 40%) !important;
+    background-attachment: fixed;
+  }
+
+  /* Ensure text selections in light theme are clean */
+  html.light-theme ::selection {
+    background-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  html.light-theme .premium-glow-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    backdrop-filter: blur(10px);
+  }
+
+  html.light-theme .premium-glow-card:hover {
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 12px 35px rgba(16, 185, 129, 0.1);
+  }
+
+  /* Slabs and cards in light theme */
+  html.light-theme .bg-white {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+  }
+
+  html.light-theme .bg-neutral-900,
+  html.light-theme .bg-neutral-950 {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+
+  /* Reset layout borders and containers */
+  html.light-theme .border,
+  html.light-theme .border-neutral-800,
+  html.light-theme .border-neutral-850,
+  html.light-theme .border-neutral-200,
+  html.light-theme .border-neutral-200\/80,
+  html.light-theme .border-neutral-200\/60,
+  html.light-theme .border-neutral-100 {
+    border-color: #e2e8f0 !important;
+  }
+
+  /* Highlights */
+  html.light-theme .bg-neutral-50, 
+  html.light-theme .bg-neutral-50\/50, 
+  html.light-theme .bg-neutral-50\/40 {
+    background-color: #f8fafc !important;
+  }
+
+  html.light-theme .bg-neutral-100 {
+    background-color: #f1f5f9 !important;
+  }
+
+  html.light-theme .bg-neutral-900\/10 {
+    background-color: rgba(241, 245, 249, 0.6) !important;
+  }
+
+  html.light-theme .bg-neutral-950\/40 {
+    background-color: rgba(248, 250, 252, 0.4) !important;
+  }
+
+  html.light-theme .bg-[#09090d]/80 {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+  }
+
+  /* Typography for light theme readability */
+  html.light-theme .text-white {
+    color: #0f172a !important;
+  }
+
+  html.light-theme .text-neutral-950,
+  html.light-theme .text-neutral-900,
+  html.light-theme .text-neutral-800,
+  html.light-theme .text-neutral-700 {
+    color: #1e293b !important;
+  }
+
+  html.light-theme .text-neutral-300 {
+    color: #334155 !important;
+  }
+
+  html.light-theme .text-neutral-400,
+  html.light-theme .text-neutral-500 {
+    color: #64748b !important;
+  }
+
+  html.light-theme .text-neutral-200 {
+    color: #1f2937 !important;
+  }
+
+  /* Specific headings and highlights */
+  html.light-theme h1, html.light-theme h2, html.light-theme h3, html.light-theme h4, html.light-theme h5, html.light-theme h6 {
+    color: #0f172a !important;
+  }
+
+  /* Keep custom emeralds premium and legible on light background */
+  html.light-theme .text-emerald-400 {
+    color: #059669 !important; /* safe forest green */
+  }
+
+  html.light-theme .bg-emerald-950\/15 {
+    background-color: rgba(16, 185, 129, 0.08) !important;
+  }
+
+  html.light-theme .border-emerald-900\/20 {
+    border-color: rgba(16, 185, 129, 0.15) !important;
+  }
+
+  html.light-theme .bg-amber-950\/30 {
+    background-color: rgba(245, 158, 11, 0.08) !important;
+  }
+
+  html.light-theme .border-amber-900\/40 {
+    border-color: rgba(245, 158, 11, 0.15) !important;
+  }
+
+  html.light-theme .bg-red-950\/30 {
+    background-color: rgba(239, 68, 68, 0.08) !important;
+  }
+
+  html.light-theme .border-red-900\/40 {
+    border-color: rgba(239, 68, 68, 0.15) !important;
+  }
+
+  /* Glow element color adjustments for lightness */
+  html.light-theme .glow-orb-1, html.light-theme .glow-orb-2 {
+    mix-blend-mode: multiply;
+  }
+
+  /* Forms & inputs */
+  html.light-theme input, 
+  html.light-theme textarea, 
+  html.light-theme select {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  html.light-theme input:focus, 
+  html.light-theme textarea:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.15) !important;
+  }
+
+  /* Sidebar fixes */
+  html.light-theme aside {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  html.light-theme .bg-neutral-900.text-white {
+    background-color: #22c55e !important; /* vibrant green active */
+    color: #ffffff !important;
+  }
+
+  html.light-theme .bg-neutral-900.text-white svg {
+    color: #ffffff !important;
+  }
+
+  html.light-theme .bg-neutral-950 {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+
+  /* Creative float ambient elements */
+  @keyframes float-slow {
+    0%, 100% {
+      transform: translateY(0px) scale(1) rotate(0deg);
+      filter: blur(100px);
+    }
+    50% {
+      transform: translateY(-40px) scale(1.15) rotate(180deg);
+      filter: blur(130px);
+    }
+  }
+
+  @keyframes float-delay {
+    0%, 100% {
+      transform: translateY(0px) scale(1.1) rotate(0deg);
+      filter: blur(120px);
+    }
+    50% {
+      transform: translateY(40px) scale(0.95) rotate(-180deg);
+      filter: blur(90px);
+    }
+  }
+
+  .glow-orb-1 {
+    animation: float-slow 18s ease-in-out infinite;
+  }
+
+  .glow-orb-2 {
+    animation: float-delay 22s ease-in-out infinite;
+  }
+  
+  /* Custom scrollbar alignment for obsidian theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060608;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #171720;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
+  }
+}

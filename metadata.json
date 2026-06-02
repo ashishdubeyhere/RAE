@@ -1,0 +1,6 @@
+{
+  "name": "Recruiter Audit Engine by \"Ashish Dubey\"",
+  "description": "A premium, minimalist AI-powered resume audit web app that analyzes resumes like a seasoned recruiter + ATS systems do.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
